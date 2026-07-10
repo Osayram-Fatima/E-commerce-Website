@@ -1412,3 +1412,245 @@ nav ul li a.active::after {
 
 .heartBtn.active { color: red; 
 }
+
+
+
+
+/* ===== IMPROVED CART CSS ===== */
+
+
+/* Sidebar Wrapper */
+
+
+
+
+aside.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -360px;               /* Hidden off-screen to the right by default */
+  width: 360px;                /* Perfect sleek width */
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+  z-index: 9999;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* When the cart has the .active class, slide it into view */
+aside.cart-drawer.active {
+  transform: translateX(-100%); /* Smoothly slides right-to-left into the viewport */
+}
+
+/* Header Section */
+.cart-header {
+  padding: 20px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-header h1 {
+  font-size: 18px;
+  color: #1a1a2e;
+  font-weight: 800;
+}
+
+.close-btn {
+  background: #f8fafc;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+/* Product Container - Scrollable dynamically */
+.cart-products-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Card Styling with Flexbox Alignment */
+.cart-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.cart-card-left {
+  width: 70px;
+  height: 70px;
+  background: #f8fafc;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cart-card-left img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+/* Content wrapper alignment fixing */
+.cart-card-right {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.product-info h2 {
+  font-size: 14px;
+  color: #1a1a2e;
+  font-weight: 700;
+  margin: 0 0 2px 0;
+}
+
+.product-info .price {
+  font-size: 14px;
+  color: #256af0;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+}
+
+/* Clean Row Controls Alignment */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 2px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.qty-btn {
+  background: #ffffff;
+  border: none;
+  font-size: 11px;
+  color: #1a1a2e;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.quantity-selector .count {
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Right Side Actions Alignment */
+.product-actions {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.remove-btn:hover {
+  color: #ef4444;
+}
+
+/* Summary Layout at Bottom */
+.cart-summary {
+  padding: 20px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  margin-top: auto;            /* Pushes summary down dynamically */
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.calc-row .value {
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.total-amount {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.total-amount h2 {
+  font-size: 16px;
+  color: #1a1a2e;
+  font-weight: 800;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background: #22c55e;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.checkout-btn:hover {
+  background: #16a34a;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 380px) {
+  aside.cart-drawer {
+    width: 100%;
+  }
+}

@@ -26,9 +26,9 @@
         <div class="headerActions">
             <div class="searchBar">
                 <input list="productSuggestions" class="searchInput" type="text" placeholder="Search products...">
-               <datalist id="productSuggestions">
-               
-            </datalist>
+                <datalist id="productSuggestions">
+
+                </datalist>
                 <div class="searchIcon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -450,6 +450,64 @@
         </section>
 
     </main>
+
+    <aside class="cart-drawer">
+        <header class="cart-header">
+            <h1>Shopping Cart</h1>
+            <button class="close-btn" aria-label="Close Cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <section class="cart-products-list">
+            <!-- Product Item 1 -->
+            <div class="cart-card">
+                <div class="cart-card-left">
+                    <img src="assests/products/shoes.png" alt="Shoes">
+                </div>
+                <div class="cart-card-right">
+                    <div class="product-info">
+                        <h2>Nike Air Max</h2>
+                        <h2 class="price">$100.00</h2>
+                        <div class="quantity-selector">
+                            <button class="qty-btn decrease">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <span class="count">1</span>
+                            <button class="qty-btn increase">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="remove-btn">
+                            <i class="fa-solid fa-trash-can"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cart-summary">
+            <div class="calculation">
+                <div class="calc-row">
+                    <span>Subtotal</span>
+                    <span class="value">$100.00</span>
+                </div>
+                <div class="calc-row">
+                    <span>Shipping</span>
+                    <span class="value">$10.00</span>
+                </div>
+            </div>
+            <div class="total-amount">
+                <h2>Total</h2>
+                <h2 class="final-price">$110.00</h2>
+            </div>
+            <button class="checkout-btn">
+                <i class="fa-solid fa-lock"></i> Secure Checkout
+            </button>
+        </section>
+    </aside>
 
     <script src="script.js" type="module"></script>
 </body>

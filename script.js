@@ -1,6 +1,7 @@
 import productArray from "./productarray.js";
 let productParent = document.querySelector(".productCards");
 
+// productCard
 let product = (img = "", title = "", price = 0, rating) => {
   const newproduct = document.createElement("div");
   newproduct.className = "product";
@@ -8,10 +9,25 @@ let product = (img = "", title = "", price = 0, rating) => {
   const newheart = document.createElement("button");
   newheart.className = "heartBtn";
   newheart.textContent = "♡";
+
   newheart.addEventListener("click", () => {
     newheart.classList.toggle("active");
     console.log("heart clicked");
     newheart.textContent = newheart.classList.contains("active") ? "♥" : "♡";
+
+    if (newheart.classList.contains("active")) {
+      var targetImg = newheart.closest(".product").children[1].src;
+      var targetTitle =
+        newheart.closest(".product").children[2].children[0].innerText;
+      var targetPrice =
+        newheart.closest(".product").children[2].children[1].innerText;
+
+      console.log("targetimg", targetImg);
+      console.log("targetTitle", targetTitle);
+      console.log("targetTitle", targetPrice);
+
+      cartProduct(targetImg, targetTitle, targetPrice);
+    }
   });
 
   const newimg = document.createElement("img");
@@ -65,6 +81,7 @@ for (let i = 0; i < productArray.length; i++) {
   );
 }
 
+// SearchButton
 let searchBtn = document.querySelector(".searchIcon");
 let searchInput = document.querySelector(".searchInput");
 
@@ -74,15 +91,190 @@ searchBtn.addEventListener("click", () => {
   console.log(result);
 });
 
-
 let productSuggestions = document.querySelector("#productSuggestions");
+productArray.forEach((product) => {
+  let option = document.createElement("option");
 
-productArray.forEach((product)=>{
-    
-    let option = document.createElement("option");
+  option.value = product.title;
 
-    option.value = product.title;
+  productSuggestions.appendChild(option);
+});
 
-    productSuggestions.appendChild(option);
+// cartList
+let cartList = document.querySelector(".cart-products-list");
+let cartProduct = (img = "", title = "", price = 0) => {
+  let count = 1;
+  const newCard = document.createElement("div");
+  newCard.className = "cart-card";
 
+  const cartCardLeft = document.createElement("div");
+  cartCardLeft.className = "cart-card-left";
+
+  const productImage = document.createElement("img");
+  productImage.src = img;
+  cartCardLeft.appendChild(productImage);
+  newCard.appendChild(cartCardLeft);
+
+  const cartCardRight = document.createElement("div");
+  cartCardRight.className = "cart-card-right";
+
+  // product info
+  const productInfo = document.createElement("div");
+  productInfo.className = "product-info";
+
+  // h2 title
+  const newMainHeading = document.createElement("h2");
+  newMainHeading.textContent = title;
+  productInfo.appendChild(newMainHeading);
+
+  // h2 price
+  const newPrice = document.createElement("h2");
+  newPrice.textContent = ` ${price}`;
+  newPrice.className = "price";
+  productInfo.appendChild(newPrice);
+
+  // quantity selector division
+  const quantitySelector = document.createElement("div");
+  quantitySelector.className = "quantity-selector";
+  productInfo.appendChild(quantitySelector);
+
+  const decreaseBtn = document.createElement("button");
+  decreaseBtn.className = "qty-btn decrease";
+  const iconDec = document.createElement("i");
+  iconDec.className = "fa-solid fa-minus";
+  decreaseBtn.appendChild(iconDec);
+
+  iconDec.addEventListener("click", () => {
+    if (count > 0) {
+      count--;
+    }
+    console.log("decrease", count);
+    span.textContent = count;
+  });
+  quantitySelector.appendChild(decreaseBtn);
+
+  const span = document.createElement("span");
+  span.className = "count";
+  quantitySelector.appendChild(span);
+  span.textContent = count;
+
+  const increaseBtn = document.createElement("button");
+  increaseBtn.className = "qty-btn increase";
+  const iconInc = document.createElement("i");
+  iconInc.className = "fa-solid fa-plus";
+  increaseBtn.appendChild(iconInc);
+
+  iconInc.addEventListener("click", () => {
+    count++;
+    console.log("increase", count);
+    span.textContent = count;
+  });
+  quantitySelector.appendChild(increaseBtn);
+
+  productInfo.appendChild(quantitySelector);
+
+  cartCardRight.appendChild(productInfo);
+
+  const productAction = document.createElement("div");
+  productAction.className = "product-actions";
+
+  const removeBtn = document.createElement("button");
+  removeBtn.className = "remove-btn";
+
+  const iconRemove = document.createElement("i");
+  iconRemove.className = "fa-solid fa-trash-can";
+
+  removeBtn.appendChild(iconRemove);
+  removeBtn.append(" Remove");
+  productAction.appendChild(removeBtn);
+
+  removeBtn.addEventListener("click", () => {
+    removeBtn.closest(".cart-card").remove();
+    console.log("removed");
+  });
+
+  cartCardRight.appendChild(productAction);
+  newCard.appendChild(cartCardRight);
+
+  cartList.appendChild(newCard);
+};
+
+// cartSummary
+let cartSummaryFunc = (price) => {
+  let cartSummary = document.querySelector(".cart-summary");
+  let charges = 10;
+  price = price.replaceAll("$", "");
+  price = price.replaceAll(" ", "");
+  price = Number(price);
+  let calculation = document.createElement("div");
+  calculation.className = "calculation";
+
+  //subTotal
+  let subTotal = document.createElement("div");
+  subTotal.className = "calc-row";
+
+  let heading = document.createElement("span");
+  heading.innerText = "Subtotal";
+  subTotal.appendChild(heading);
+
+  let subTotalPrice = document.createElement("span");
+  subTotalPrice.className = "value";
+  subTotalPrice.innerText = price;
+  subTotal.appendChild(subTotalPrice);
+
+  calculation.appendChild(subTotal);
+
+  // Shipping
+  let shipping = document.createElement("div");
+  shipping.className = "calc-row";
+
+  let shippingHeading = document.createElement("span");
+  shippingHeading.innerText = "Shipping";
+  shipping.appendChild(shippingHeading);
+
+  let shippingPrice = document.createElement("span");
+  shippingPrice.className = "value";
+  shippingPrice.innerText = `$ ${charges}`;
+
+  shipping.appendChild(shippingPrice);
+
+  calculation.appendChild(shipping);
+
+  cartSummary.appendChild(calculation);
+
+  // totalAmount
+  let totalAmount = document.createElement("div");
+  totalAmount.className = "total-amount";
+
+  let totalAmountHeading = document.createElement("h2");
+  totalAmountHeading.innerText = "Total";
+  totalAmount.appendChild(totalAmountHeading);
+
+  let totalAmountPrice = document.createElement("h2");
+  totalAmountPrice.className = "final-price";
+  totalAmountPrice.innerText = `$ ${price + charges}`;
+  totalAmount.appendChild(totalAmountPrice);
+
+  cartSummary.appendChild(totalAmount);
+
+  // button
+  let checkoutButton = document.createElement("button");
+  checkoutButton.className = "checkout-btn";
+
+  let icon = document.createElement("i");
+  icon.className = "fa-solid fa-lock";
+  checkoutButton.appendChild(icon);
+
+  let iconspan = document.createElement("span");
+  iconspan.innerText = "Secure Checkout";
+  checkoutButton.appendChild(iconspan);
+
+  cartSummary.appendChild(checkoutButton);
+};
+
+let cartIcon = document.querySelector(".cartIcon");
+let cartDrawer = document.querySelector(".cart-drawer");
+
+cartIcon.addEventListener("click", () => {
+  cartDrawer.classList.add("active");
 });
