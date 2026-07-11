@@ -1,5 +1,6 @@
 import productArray from "./productarray.js";
 let productParent = document.querySelector(".productCards");
+let subTotalPrice = 0;
 
 // productCard
 let product = (img = "", title = "", price = 0, rating) => {
@@ -22,11 +23,13 @@ let product = (img = "", title = "", price = 0, rating) => {
       var targetPrice =
         newheart.closest(".product").children[2].children[1].innerText;
 
-      console.log("targetimg", targetImg);
-      console.log("targetTitle", targetTitle);
-      console.log("targetTitle", targetPrice);
+      let newtargetPrice = targetPrice.replaceAll("$", "");
+      newtargetPrice = newtargetPrice.replaceAll(" ", "");
+      newtargetPrice = Number(newtargetPrice);
 
-      cartProduct(targetImg, targetTitle, targetPrice);
+      subTotalPrice = subTotalPrice + newtargetPrice;
+
+      cartProduct(targetImg, targetTitle, targetPrice, newheart);
     }
   });
 
@@ -64,6 +67,22 @@ let product = (img = "", title = "", price = 0, rating) => {
   newcartbtn.innerText = "Add to Cart";
   newcart.appendChild(newcartbtn);
 
+  newcart.addEventListener("click", () => {
+    var targetImg = newheart.closest(".product").children[1].src;
+    var targetTitle =
+      newcart.closest(".product").children[2].children[0].innerText;
+    var targetPrice =
+      newcart.closest(".product").children[2].children[1].innerText;
+
+    let newtargetPrice = targetPrice.replaceAll("$", "");
+    newtargetPrice = newtargetPrice.replaceAll(" ", "");
+    newtargetPrice = Number(newtargetPrice);
+
+    subTotalPrice = subTotalPrice + newtargetPrice;
+
+    cartProduct(targetImg, targetTitle, targetPrice);
+  });
+
   newproduct.appendChild(newheart);
   newproduct.appendChild(newimg);
   newproduct.appendChild(newDetails);
@@ -100,9 +119,23 @@ productArray.forEach((product) => {
   productSuggestions.appendChild(option);
 });
 
+
+
 // cartList
 let cartList = document.querySelector(".cart-products-list");
-let cartProduct = (img = "", title = "", price = 0) => {
+let totalPrice = 0; //subtotal
+let charges = 10;
+let finalAmount = 0;
+let cartProduct = (img = "", title = "", price = 0, heart = "") => {
+  let updatedPrice = 0;
+  let newUpdatedPrice = 0;
+  updatedPrice = price.replaceAll("$", "");
+  updatedPrice = updatedPrice.replaceAll(" ", "");
+  updatedPrice = Number(updatedPrice);
+
+  newUpdatedPrice = updatedPrice;
+  totalPrice = totalPrice + updatedPrice;
+  finalAmount = totalPrice + 10;
   let count = 1;
   const newCard = document.createElement("div");
   newCard.className = "cart-card";
@@ -129,8 +162,9 @@ let cartProduct = (img = "", title = "", price = 0) => {
 
   // h2 price
   const newPrice = document.createElement("h2");
-  newPrice.textContent = ` ${price}`;
+  newPrice.textContent = `$ ${updatedPrice}`;
   newPrice.className = "price";
+  console.log(updatedPrice);
   productInfo.appendChild(newPrice);
 
   // quantity selector division
@@ -143,14 +177,6 @@ let cartProduct = (img = "", title = "", price = 0) => {
   const iconDec = document.createElement("i");
   iconDec.className = "fa-solid fa-minus";
   decreaseBtn.appendChild(iconDec);
-
-  iconDec.addEventListener("click", () => {
-    if (count > 0) {
-      count--;
-    }
-    console.log("decrease", count);
-    span.textContent = count;
-  });
   quantitySelector.appendChild(decreaseBtn);
 
   const span = document.createElement("span");
@@ -164,11 +190,6 @@ let cartProduct = (img = "", title = "", price = 0) => {
   iconInc.className = "fa-solid fa-plus";
   increaseBtn.appendChild(iconInc);
 
-  iconInc.addEventListener("click", () => {
-    count++;
-    console.log("increase", count);
-    span.textContent = count;
-  });
   quantitySelector.appendChild(increaseBtn);
 
   productInfo.appendChild(quantitySelector);
@@ -188,93 +209,74 @@ let cartProduct = (img = "", title = "", price = 0) => {
   removeBtn.append(" Remove");
   productAction.appendChild(removeBtn);
 
-  removeBtn.addEventListener("click", () => {
-    removeBtn.closest(".cart-card").remove();
-    console.log("removed");
-  });
-
   cartCardRight.appendChild(productAction);
   newCard.appendChild(cartCardRight);
 
   cartList.appendChild(newCard);
-};
 
-// cartSummary
-let cartSummaryFunc = (price) => {
-  let cartSummary = document.querySelector(".cart-summary");
-  let charges = 10;
-  price = price.replaceAll("$", "");
-  price = price.replaceAll(" ", "");
-  price = Number(price);
-  let calculation = document.createElement("div");
-  calculation.className = "calculation";
+  let subTotal = document.querySelector(".subTotal");
+  subTotal.innerHTML = `$ ${totalPrice}`;
 
-  //subTotal
-  let subTotal = document.createElement("div");
-  subTotal.className = "calc-row";
+  let shipping = document.querySelector(".shipping");
 
-  let heading = document.createElement("span");
-  heading.innerText = "Subtotal";
-  subTotal.appendChild(heading);
+  let totalAmount = document.querySelector(".final-price");
+  totalAmount.innerHTML = `$ ${finalAmount}`;
 
-  let subTotalPrice = document.createElement("span");
-  subTotalPrice.className = "value";
-  subTotalPrice.innerText = price;
-  subTotal.appendChild(subTotalPrice);
+  iconDec.addEventListener("click", () => {
+    if (count > 0) {
+      count--;
+    }
+    console.log("decrease", count);
+    span.textContent = count;
+    finalAmount = finalAmount - newUpdatedPrice;
+    console.log("befor", updatedPrice);
+    updatedPrice = updatedPrice - newUpdatedPrice;
+    totalPrice = totalPrice - newUpdatedPrice;
+    console.log(updatedPrice);
 
-  calculation.appendChild(subTotal);
+    newPrice.textContent = `$ ${updatedPrice}`;
+    subTotal.innerHTML = `$ ${totalPrice}`;
+    totalAmount.innerHTML = `$ ${finalAmount}`;
+  });
 
-  // Shipping
-  let shipping = document.createElement("div");
-  shipping.className = "calc-row";
+  iconInc.addEventListener("click", () => {
+    count++;
+    console.log("increase", count);
+    span.textContent = count;
+    finalAmount = finalAmount + newUpdatedPrice;
+    console.log("befor", updatedPrice);
+    updatedPrice = updatedPrice + newUpdatedPrice;
+    totalPrice = totalPrice + newUpdatedPrice;
+    console.log(updatedPrice);
 
-  let shippingHeading = document.createElement("span");
-  shippingHeading.innerText = "Shipping";
-  shipping.appendChild(shippingHeading);
+    newPrice.textContent = `$ ${updatedPrice}`;
+    subTotal.innerHTML = `$ ${totalPrice}`;
+    totalAmount.innerHTML = `$ ${finalAmount}`;
+  });
 
-  let shippingPrice = document.createElement("span");
-  shippingPrice.className = "value";
-  shippingPrice.innerText = `$ ${charges}`;
-
-  shipping.appendChild(shippingPrice);
-
-  calculation.appendChild(shipping);
-
-  cartSummary.appendChild(calculation);
-
-  // totalAmount
-  let totalAmount = document.createElement("div");
-  totalAmount.className = "total-amount";
-
-  let totalAmountHeading = document.createElement("h2");
-  totalAmountHeading.innerText = "Total";
-  totalAmount.appendChild(totalAmountHeading);
-
-  let totalAmountPrice = document.createElement("h2");
-  totalAmountPrice.className = "final-price";
-  totalAmountPrice.innerText = `$ ${price + charges}`;
-  totalAmount.appendChild(totalAmountPrice);
-
-  cartSummary.appendChild(totalAmount);
-
-  // button
-  let checkoutButton = document.createElement("button");
-  checkoutButton.className = "checkout-btn";
-
-  let icon = document.createElement("i");
-  icon.className = "fa-solid fa-lock";
-  checkoutButton.appendChild(icon);
-
-  let iconspan = document.createElement("span");
-  iconspan.innerText = "Secure Checkout";
-  checkoutButton.appendChild(iconspan);
-
-  cartSummary.appendChild(checkoutButton);
+  removeBtn.addEventListener("click", () => {
+    removeBtn.closest(".cart-card").remove();
+    console.log("removed");
+    finalAmount = finalAmount - updatedPrice;
+    totalPrice = totalPrice - updatedPrice;
+    subTotal.innerHTML = `$ ${totalPrice}`;
+    totalAmount.innerHTML = `$ ${finalAmount}`;
+    heart.classList.remove("active");
+  });
 };
 
 let cartIcon = document.querySelector(".cartIcon");
 let cartDrawer = document.querySelector(".cart-drawer");
+let cartExitBtn=document.querySelector(".fa-xmark")
+
+cartExitBtn.addEventListener("click",()=>{
+ cartDrawer.classList.remove("active");
+})
 
 cartIcon.addEventListener("click", () => {
   cartDrawer.classList.add("active");
 });
+
+
+
+
