@@ -2,7 +2,7 @@ import productArray from "./productarray.js";
 let productParent = document.querySelector(".productCards");
 let subTotalPrice = 0;
 
-// productCard
+// ==================== PRODUCT CARD ====================
 let product = (img = "", title = "", price = 0, rating) => {
   const newproduct = document.createElement("div");
   newproduct.className = "product";
@@ -30,6 +30,7 @@ let product = (img = "", title = "", price = 0, rating) => {
       subTotalPrice = subTotalPrice + newtargetPrice;
 
       cartProduct(targetImg, targetTitle, targetPrice, newheart);
+      saveCartToStorage();
     }
   });
 
@@ -81,6 +82,7 @@ let product = (img = "", title = "", price = 0, rating) => {
     subTotalPrice = subTotalPrice + newtargetPrice;
 
     cartProduct(targetImg, targetTitle, targetPrice);
+    saveCartToStorage();
   });
 
   newproduct.appendChild(newheart);
@@ -91,41 +93,101 @@ let product = (img = "", title = "", price = 0, rating) => {
   productParent.appendChild(newproduct);
 };
 
-for (let i = 0; i < productArray.length; i++) {
-  product(
-    productArray[i].img,
-    productArray[i].title,
-    productArray[i].price,
-    productArray[i].rating,
-  );
+// ==================== RENDER ALL PRODUCTS ====================
+function renderProducts(products) {
+  productParent.innerHTML = "";
+  products.forEach((item) => {
+    product(item.img, item.title, item.price, item.rating);
+  });
 }
 
-// SearchButton
+// Initial render
+renderProducts(productArray);
+
+// ==================== SEARCH FUNCTIONALITY ====================
 let searchBtn = document.querySelector(".searchIcon");
 let searchInput = document.querySelector(".searchInput");
 
+function performSearch() {
+  let searchTerm = searchInput.value.toLowerCase().trim();
+
+  if (searchTerm === "") {
+    renderProducts(productArray);
+    return;
+  }
+
+  let filteredProducts = productArray.filter((item) => {
+    return item.title.toLowerCase().includes(searchTerm);
+  });
+
+  console.log("Search result:", filteredProducts);
+
+  if (filteredProducts.length > 0) {
+    renderProducts(filteredProducts);
+  } else {
+    productParent.innerHTML = `
+      <div style="text-align: center; padding: 3rem; grid-column: 1/-1;">
+        <i class="fa-solid fa-magnifying-glass" style="font-size: 3rem; color: #d1d5db; margin-bottom: 1rem;"></i>
+        <h3 style="color: #6b7280; margin-bottom: 0.5rem;">No products found</h3>
+        <p style="color: #9ca3af;">Try searching with different keywords</p>
+      </div>
+    `;
+  }
+}
+
+// Search button click
 searchBtn.addEventListener("click", () => {
-  let search = searchInput.value.toLowerCase();
-  let result = search.replaceAll(" ", "");
-  console.log(result);
+  performSearch();
 });
 
+// Search on Enter key press
+searchInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    performSearch();
+  }
+});
+
+// ==================== PRODUCT SUGGESTIONS (DATALIST) ====================
 let productSuggestions = document.querySelector("#productSuggestions");
 productArray.forEach((product) => {
   let option = document.createElement("option");
-
   option.value = product.title;
-
   productSuggestions.appendChild(option);
 });
 
+// ==================== SAVE CART TO LOCALSTORAGE ====================
+function saveCartToStorage() {
+  let cartItems = [];
+  let cartCards = document.querySelectorAll(".cart-card");
 
+  cartCards.forEach(card => {
+    let img = card.querySelector(".cart-card-left img").src;
+    let title = card.querySelector(".product-info h2").textContent;
+    let priceText = card.querySelector(".price").textContent;
+    let qty = parseInt(card.querySelector(".count").textContent);
 
-// cartList
+    let totalPriceValue = parseFloat(priceText.replace("$", "").trim());
+    let unitPrice = totalPriceValue / qty;
+
+    cartItems.push({
+      id: Date.now() + Math.random(),
+      title: title,
+      price: unitPrice,
+      quantity: qty,
+      image: img
+    });
+  });
+
+  localStorage.setItem("shopEaseCart", JSON.stringify(cartItems));
+  console.log("Cart saved to storage:", cartItems);
+}
+
+// ==================== CART ====================
 let cartList = document.querySelector(".cart-products-list");
-let totalPrice = 0; //subtotal
+let totalPrice = 0;
 let charges = 10;
 let finalAmount = 0;
+
 let cartProduct = (img = "", title = "", price = 0, heart = "") => {
   let updatedPrice = 0;
   let newUpdatedPrice = 0;
@@ -137,6 +199,7 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
   totalPrice = totalPrice + updatedPrice;
   finalAmount = totalPrice + 10;
   let count = 1;
+
   const newCard = document.createElement("div");
   newCard.className = "cart-card";
 
@@ -151,23 +214,19 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
   const cartCardRight = document.createElement("div");
   cartCardRight.className = "cart-card-right";
 
-  // product info
   const productInfo = document.createElement("div");
   productInfo.className = "product-info";
 
-  // h2 title
   const newMainHeading = document.createElement("h2");
   newMainHeading.textContent = title;
   productInfo.appendChild(newMainHeading);
 
-  // h2 price
   const newPrice = document.createElement("h2");
   newPrice.textContent = `$ ${updatedPrice}`;
   newPrice.className = "price";
   console.log(updatedPrice);
   productInfo.appendChild(newPrice);
 
-  // quantity selector division
   const quantitySelector = document.createElement("div");
   quantitySelector.className = "quantity-selector";
   productInfo.appendChild(quantitySelector);
@@ -189,11 +248,9 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
   const iconInc = document.createElement("i");
   iconInc.className = "fa-solid fa-plus";
   increaseBtn.appendChild(iconInc);
-
   quantitySelector.appendChild(increaseBtn);
 
   productInfo.appendChild(quantitySelector);
-
   cartCardRight.appendChild(productInfo);
 
   const productAction = document.createElement("div");
@@ -211,13 +268,10 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
 
   cartCardRight.appendChild(productAction);
   newCard.appendChild(cartCardRight);
-
   cartList.appendChild(newCard);
 
   let subTotal = document.querySelector(".subTotal");
   subTotal.innerHTML = `$ ${totalPrice}`;
-
-  let shipping = document.querySelector(".shipping");
 
   let totalAmount = document.querySelector(".final-price");
   totalAmount.innerHTML = `$ ${finalAmount}`;
@@ -237,6 +291,9 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
     newPrice.textContent = `$ ${updatedPrice}`;
     subTotal.innerHTML = `$ ${totalPrice}`;
     totalAmount.innerHTML = `$ ${finalAmount}`;
+
+    // SAVE CART
+    saveCartToStorage();
   });
 
   iconInc.addEventListener("click", () => {
@@ -252,6 +309,9 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
     newPrice.textContent = `$ ${updatedPrice}`;
     subTotal.innerHTML = `$ ${totalPrice}`;
     totalAmount.innerHTML = `$ ${finalAmount}`;
+
+    // SAVE CART
+    saveCartToStorage();
   });
 
   removeBtn.addEventListener("click", () => {
@@ -262,21 +322,26 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
     subTotal.innerHTML = `$ ${totalPrice}`;
     totalAmount.innerHTML = `$ ${finalAmount}`;
     heart.classList.remove("active");
+
+    // SAVE CART
+    saveCartToStorage();
   });
 };
 
+// ==================== CART DRAWER ====================
 let cartIcon = document.querySelector(".cartIcon");
 let cartDrawer = document.querySelector(".cart-drawer");
-let cartExitBtn=document.querySelector(".fa-xmark")
+let cartExitBtn = document.querySelector(".fa-xmark");
 
-cartExitBtn.addEventListener("click",()=>{
- cartDrawer.classList.remove("active");
-})
+cartExitBtn.addEventListener("click", () => {
+  cartDrawer.classList.remove("active");
+});
 
 cartIcon.addEventListener("click", () => {
   cartDrawer.classList.add("active");
 });
 
-
-
-
+let viewBtn = document.querySelector(".viewBtn");
+viewBtn.addEventListener("click", () => {
+  window.location.href = "productGallery/productGallery.html";
+});

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - ShopEase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="checkout.css">
+<base target="_blank">
+</head>
+<body>
+    <header class="checkout-header">
+        <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <h1>ShopEase</h1>
+        </div>
+        <div class="secure-badge">
+            <i class="fa-solid fa-lock"></i>
+            <span>Secure Checkout</span>
+        </div>
+    </header>
+
+    <main class="checkout-container">
+        <!-- Left: Forms -->
+        <section class="checkout-left">
+            <!-- Contact Info -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="step-number">1</span>
+                    <h2>Contact Information</h2>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 234 567 8900">
+                    <i class="fa-solid fa-phone input-icon"></i>
+                </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="step-number">2</span>
+                    <h2>Shipping Address</h2>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullname" placeholder="John Doe">
+                    <i class="fa-solid fa-user input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <label>Street Address</label>
+                    <input type="text" id="address" placeholder="123 Main Street, Apt 4B">
+                    <i class="fa-solid fa-location-dot input-icon"></i>
+                </div>
+                <div class="form-row three-col">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="city" placeholder="New York">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" id="state" placeholder="NY">
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code</label>
+                        <input type="text" id="zip" placeholder="10001">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Country</label>
+                    <select id="country">
+                        <option value="">Select Country</option>
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="CA">Canada</option>
+                        <option value="AU">Australia</option>
+                        <option value="PK">Pakistan</option>
+                        <option value="IN">India</option>
+                        <option value="DE">Germany</option>
+                        <option value="FR">France</option>
+                    </select>
+                    <i class="fa-solid fa-globe input-icon"></i>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="step-number">3</span>
+                    <h2>Payment Method</h2>
+                </div>
+
+                <div class="payment-tabs">
+                    <button class="payment-tab active" data-method="card">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Credit Card</span>
+                    </button>
+                    <button class="payment-tab" data-method="paypal">
+                        <i class="fa-brands fa-paypal"></i>
+                        <span>PayPal</span>
+                    </button>
+                    <button class="payment-tab" data-method="cod">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </button>
+                </div>
+
+                <!-- Card Payment Form -->
+                <div class="payment-form active" id="card-form">
+                    <div class="form-group">
+                        <label>Name on Card</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                        <i class="fa-solid fa-id-card input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        <div class="card-icons">
+                            <i class="fa-brands fa-cc-visa"></i>
+                            <i class="fa-brands fa-cc-mastercard"></i>
+                            <i class="fa-brands fa-cc-amex"></i>
+                        </div>
+                    </div>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                            <i class="fa-solid fa-calendar input-icon"></i>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4">
+                            <i class="fa-solid fa-shield-halved input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PayPal Form -->
+                <div class="payment-form" id="paypal-form">
+                    <div class="paypal-info">
+                        <i class="fa-brands fa-paypal"></i>
+                        <p>You will be redirected to PayPal to complete your payment securely.</p>
+                    </div>
+                </div>
+
+                <!-- COD Form -->
+                <div class="payment-form" id="cod-form">
+                    <div class="cod-info">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <p>Pay with cash upon delivery. Additional $5.00 handling fee applies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="place-order-btn" id="placeOrderBtn">
+                <i class="fa-solid fa-lock"></i>
+                <span>Place Order</span>
+            </button>
+        </section>
+
+        <!-- Right: Order Summary -->
+        <section class="checkout-right">
+            <div class="order-summary">
+                <h2><i class="fa-solid fa-clipboard-list"></i> Order Summary</h2>
+
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items render here -->
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summarySubtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="summaryShipping">$10.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (8%)</span>
+                    <span id="summaryTax">$0.00</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Discount</span>
+                    <span id="summaryDiscount">-$0.00</span>
+                </div>
+
+                <div class="promo-code">
+                    <input type="text" id="promoInput" placeholder="Enter promo code">
+                    <button id="applyPromo">Apply</button>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="summaryTotal">$0.00</span>
+                </div>
+
+                <div class="secure-footer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>SSL Secure Checkout</strong>
+                        <p>Your data is protected with 256-bit encryption</p>
+                    </div>
+                </div>
+
+                <div class="payment-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase. Your order has been confirmed.</p>
+            <div class="order-details">
+                <p><strong>Order ID:</strong> <span id="orderId">#ORD-2024-001</span></p>
+                <p><strong>Estimated Delivery:</strong> 3-5 Business Days</p>
+            </div>
+            <button class="continue-btn" onclick="window.location.href='../index.html'">
+                <i class="fa-solid fa-house"></i> Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

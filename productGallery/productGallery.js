@@ -1,10 +1,36 @@
-import productArray from "./productarray.js";
 let productParent = document.querySelector(".productCards");
 let subTotalPrice = 0;
-let a = "https://dummyjson.com/products"; //API-Call
+let a = "https://dummyjson.com/products?limit=1000"; //API-Call
+
+// ==================== SAVE CART TO LOCALSTORAGE ====================
+function saveCartToStorage() {
+  let cartItems = [];
+  let cartCards = document.querySelectorAll(".cart-card");
+
+  cartCards.forEach(card => {
+    let img = card.querySelector(".cart-card-left img").src;
+    let title = card.querySelector(".product-info h2").textContent;
+    let priceText = card.querySelector(".price").textContent;
+    let qty = parseInt(card.querySelector(".count").textContent);
+
+    let totalPriceValue = parseFloat(priceText.replace("$", "").trim());
+    let unitPrice = totalPriceValue / qty;
+
+    cartItems.push({
+      id: Date.now() + Math.random(),
+      title: title,
+      price: unitPrice,
+      quantity: qty,
+      image: img
+    });
+  });
+
+  localStorage.setItem("shopEaseCart", JSON.stringify(cartItems));
+  console.log("Cart saved to storage:", cartItems);
+}
 
 // Product card
-let product = (img = "", title = "", price = 0, rating) => {
+let product = (id = 0, img = "", title = "", price = 0, rating) => {
   const newproduct = document.createElement("div");
   newproduct.className = "product";
 
@@ -31,11 +57,16 @@ let product = (img = "", title = "", price = 0, rating) => {
       subTotalPrice = subTotalPrice + newtargetPrice;
 
       cartProduct(targetImg, targetTitle, targetPrice, newheart);
+      saveCartToStorage();
     }
   });
 
   const newimg = document.createElement("img");
   newimg.src = img;
+  newimg.addEventListener("click", () => {
+    console.log("Navigating to product ID:", id);
+    window.location.href = `../productDetail/productDetail.html?id=${id}`;
+  });
 
   const newDetails = document.createElement("div");
   newDetails.className = "details";
@@ -82,6 +113,7 @@ let product = (img = "", title = "", price = 0, rating) => {
     subTotalPrice = subTotalPrice + newtargetPrice;
 
     cartProduct(targetImg, targetTitle, targetPrice);
+    saveCartToStorage();
   });
 
   newproduct.appendChild(newheart);
@@ -91,31 +123,63 @@ let product = (img = "", title = "", price = 0, rating) => {
 
   productParent.appendChild(newproduct);
 };
-for (let i = 0; i < productArray.length; i++) {
-  product(
-    productArray[i].img,
-    productArray[i].title,
-    productArray[i].price,
-    productArray[i].rating,
-  );
-}
 
-// SearchButton
+// ==================== SEARCH FUNCTIONALITY ====================
 let searchBtn = document.querySelector(".searchIcon");
 let searchInput = document.querySelector(".searchInput");
+let allProductsData = []; // Store all products for search
+
+function performSearch() {
+  let searchTerm = searchInput.value.toLowerCase().trim();
+
+  if (searchTerm === "") {
+    // If empty, re-render current category or all products
+    productParent.innerHTML = "";
+    allProductsData.forEach((item) => {
+      product(item.id, item.images[0], item.title, item.price, item.rating);
+    });
+    return;
+  }
+
+  // Filter products
+  let filteredProducts = allProductsData.filter((item) => {
+    return item.title.toLowerCase().includes(searchTerm) ||
+           item.category?.toLowerCase().includes(searchTerm) ||
+           item.brand?.toLowerCase().includes(searchTerm);
+  });
+
+  console.log("Search result:", filteredProducts);
+
+  // Show filtered products
+  productParent.innerHTML = "";
+  if (filteredProducts.length > 0) {
+    filteredProducts.forEach((item) => {
+      product(item.id, item.images[0], item.title, item.price, item.rating);
+    });
+  } else {
+    productParent.innerHTML = `
+      <div style="text-align: center; padding: 3rem; grid-column: 1/-1;">
+        <i class="fa-solid fa-magnifying-glass" style="font-size: 3rem; color: #d1d5db; margin-bottom: 1rem;"></i>
+        <h3 style="color: #6b7280; margin-bottom: 0.5rem;">No products found</h3>
+        <p style="color: #9ca3af;">Try searching with different keywords</p>
+      </div>
+    `;
+  }
+}
+
+// Search button click
 searchBtn.addEventListener("click", () => {
-  let search = searchInput.value.toLowerCase();
-  let result = search.replaceAll(" ", "");
-  console.log(result);
+  performSearch();
 });
+
+// Search on Enter key press
+searchInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    performSearch();
+  }
+});
+
 let productSuggestions = document.querySelector("#productSuggestions");
-productArray.forEach((product) => {
-  let option = document.createElement("option");
-
-  option.value = product.title;
-
-  productSuggestions.appendChild(option);
-});
 
 // Cart
 let cartList = document.querySelector(".cart-products-list");
@@ -233,6 +297,9 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
     newPrice.textContent = `$ ${updatedPrice}`;
     subTotal.innerHTML = `$ ${totalPrice}`;
     totalAmount.innerHTML = `$ ${finalAmount}`;
+
+    // SAVE CART
+    saveCartToStorage();
   });
 
   iconInc.addEventListener("click", () => {
@@ -248,6 +315,9 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
     newPrice.textContent = `$ ${updatedPrice}`;
     subTotal.innerHTML = `$ ${totalPrice}`;
     totalAmount.innerHTML = `$ ${finalAmount}`;
+
+    // SAVE CART
+    saveCartToStorage();
   });
 
   removeBtn.addEventListener("click", () => {
@@ -258,35 +328,83 @@ let cartProduct = (img = "", title = "", price = 0, heart = "") => {
     subTotal.innerHTML = `$ ${totalPrice}`;
     totalAmount.innerHTML = `$ ${finalAmount}`;
     heart.classList.remove("active");
+
+    // SAVE CART
+    saveCartToStorage();
   });
 };
 
 let cartIcon = document.querySelector(".cartIcon");
 let cartDrawer = document.querySelector(".cart-drawer");
 let cartExitBtn = document.querySelector(".fa-xmark");
-
 cartExitBtn.addEventListener("click", () => {
   cartDrawer.classList.remove("active");
 });
-
 cartIcon.addEventListener("click", () => {
   cartDrawer.classList.add("active");
 });
 
-async function productCardMain(params) {
-  let title = "";
-  let img = "";
-  let price = 0;
-  try {
-    let call = await fetch(params);
-    if (call.ok) {
-      let data = await call.json();
+// categories
+let categories = document.querySelectorAll(".optionList li");
 
-      data.title
+// API Call
+async function productCardMain(params) {
+  let title, img, price, rating, category;
+
+  try {
+    let response = await fetch(params);
+    if (response.ok) {
+      let data = await response.json();
+      let dataLength = data.products.length;
+
+      // Store all products for search
+      allProductsData = data.products;
+
+      // searchBar Options
+      data.products.forEach((product) => {
+        let option = document.createElement("option");
+        option.value = product.title;
+        productSuggestions.appendChild(option);
+      });
+
+      categories.forEach((item) => {
+        item.addEventListener("click", () => {
+          console.log(item.innerText);
+          let productTitle = document.querySelector(".gallery h1");
+          productTitle.innerText = item.innerText;
+          let cat;
+
+          cat = item.innerText;
+          cat = cat.replaceAll(" ", "");
+          cat = cat.replaceAll("-", "");
+          cat = cat.toLowerCase();
+          const catFilter = data.products.filter((product) => {
+            return product.category.replaceAll("-", "").toLowerCase() === cat;
+          });
+          productParent.innerHTML = "";
+
+          catFilter.forEach((a) => {
+            product(a.id, a.images[0], a.title, a.price, a.rating);
+          });
+        });
+      });
+
+      // productCardLoop
+      for (let i = 0; i < dataLength; i++) {
+        let id = data.products[i].id;
+        title = `${data.products[i].title}`;
+        price = `${data.products[i].price}`;
+        img = `${data.products[i].images[0]}`;
+        rating = `${data.products[i].rating}`;
+        category = `${data.products[i].category}`;
+        product(id, img, title, price, rating);
+      }
     } else {
       console.log("Error Hi Errorss");
     }
   } catch {
-    console.log("Error",Error)
+    console.log("Error ye hai :>", Error);
   }
 }
+
+productCardMain(a);

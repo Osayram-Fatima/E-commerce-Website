@@ -63,47 +63,42 @@
     <main>
         <section class="options">
             <h3>All Fashion</h3>
-            <ul>
+            <ul class="optionList">
                 <li><span><i class="fa-solid fa-border-all"></i></span> All Products</li>
-                <li><span><i class="fa-solid fa-shirt"></i></span> Men's Fashion</li>
-                <li><span><i class="fa-solid fa-person-dress"></i></span> Women's Fashion</li>
-                <li><span><i class="fa-solid fa-shoe-prints"></i></span> Shoes</li>
-                <li><span><i class="fa-solid fa-bag-shopping"></i></span> Bags</li>
-                <li><span><i class="fa-solid fa-stopwatch"></i></span> Watches</li>
-                <li><span><i class="fa-solid fa-laptop"></i></span> Electronics</li>
-                <li><span><i class="fa-solid fa-utensils"></i></span> Food</li>
+
+                <li><span><i class="fa-solid fa-shirt"></i></span> Mens-Shirts</li>
+                <li><span><i class="fa-solid fa-shoe-prints"></i></span> Mens-Shoes</li>
+                <li><span><i class="fa-solid fa-stopwatch"></i></span> Mens-Watches</li>
+
+                <li><span><i class="fa-solid fa-person-dress"></i></span> Womens-Dresses</li>
+                <li><span><i class="fa-solid fa-shoe-prints"></i></span> Womens-Shoes</li>
+                <li><span><i class="fa-solid fa-stopwatch"></i></span> Womens-Watches</li>
+
+                <li><span><i class="fa-solid fa-wand-magic-sparkles"></i></span> Beauty</li>
+                <li><span><i class="fa-solid fa-spray-can-sparkles"></i></span> Fragrances</li>
+
+                <li><span><i class="fa-solid fa-couch"></i></span> Furniture</li>
+                <li><span><i class="fa-solid fa-house"></i></span> Home-Decoration</li>
+                <li><span><i class="fa-solid fa-kitchen-set"></i></span> Kitchen-Accessories</li>
+
+                <li><span><i class="fa-solid fa-laptop"></i></span> Laptops</li>
+                <li><span><i class="fa-solid fa-mobile-screen-button"></i></span> Smartphones</li>
+                <li><span><i class="fa-solid fa-tablet-screen-button"></i></span> Tablets</li>
+
+                <li><span><i class="fa-solid fa-basket-shopping"></i></span> Groceries</li>
+
+                <li><span><i class="fa-solid fa-glasses"></i></span> Sunglasses</li>
+
+                <li><span><i class="fa-solid fa-car"></i></span> Vehicle</li>
             </ul>
+
+
 
         </section>
         <div class="gallery">
             <h1>All Products</h1>
-            <ul class="categories">
-                <li>All</li>
-                <li>New Arrivals</li>
-                <li>Bags</li>
-                <li>Living</li>
-                <li>Sports</li>
-                <li>Food</li>
-            </ul>
+
             <div class="productCards">
-                <div class="product shoes">
-                    <button class="heartBtn">♡</button>
-                    <img src="\assests\products\shoes.png" alt="Product 1">
-                    <div class="details">
-                        <h2>Nike Air Max</h2>
-                        <h2>$120.00</h2>
-                        <span class="rating">★★★★★ <small>(120)</small></span>
-                    </div>
-                    <div class="addToCart">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M3.375 4.5C2.339 4.5 1.5 5.34 1.5 6.375V13.5h12V6.375c0-1.036-.84-1.875-1.875-1.875h-8.25ZM13.5 15h-12v2.625c0 1.035.84 1.875 1.875 1.875h.375a3 3 0 1 1 6 0h3a.75.75 0 0 0 .75-.75V15Z" />
-                            <path
-                                d="M8.25 19.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0ZM15.75 6.75a.75.75 0 0 0-.75.75v11.25c0 .087.015.17.042.248a3 3 0 0 1 5.958.464c.853-.175 1.522-.935 1.464-1.883a18.659 18.659 0 0 0-3.732-10.104 1.837 1.837 0 0 0-1.47-.725H15.75Z" />
-                            <path d="M19.5 19.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z" />
-                        </svg> <button><i><!--Add cart icon --></i></button>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -161,9 +156,9 @@
                 <h2>Total</h2>
                 <h2 class="final-price">$10.00</h2>
             </div>
-            <button class="checkout-btn">
-                <i class="fa-solid fa-lock"></i> Secure Checkout
-            </button>
+           <button class="checkout-btn" onclick="window.open('checkout/checkout.html', '_blank')">
+    <i class="fa-solid fa-lock"></i> Secure Checkout
+</button>
         </section>
     </aside>
     <script src="productGallery.js" type="module"></script>
